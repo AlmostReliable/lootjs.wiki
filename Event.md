@@ -8,7 +8,7 @@ onEvent("lootjs", (event) => {
 ```
 
 # Functions
-## `addModifierForLootTable(String... values)`
+## `addModifierForLootTable(...values)`
 Add a new loot modifier for loot tables. You can use multiple loot table ids or using a regex for `values`. 
 
 The function returns a `builder` object where you can add [`conditions`][conditions] and [`actions`][actions]
@@ -27,8 +27,8 @@ onEvent("lootjs", (event) => {
 });
 ```
 
-## `addModifierForType(LootType... values)`
-Add a new loot modifier for a loot type. You can also use multiple `LootType`'s for `values`. Valid loot types are:
+## `addModifierForType(...types)`
+Add a new loot modifier for a loot type. You can also use multiple `LootType`'s for `types`. Valid loot types are:
 ```
 LootType.UNKNOWN
 LootType.BLOCK
@@ -64,7 +64,7 @@ onEvent("lootjs", (event) => {
     });
 });
 ```
-## `removeGlobalModifier(String... values)`
+## `removeGlobalModifier(...values)`
 Remove one or multiple global loot modifiers from other mods. Can be used to prevent mods from adding their own loot through global loot. This will not work if the mod adds their items directly into the loot tables.
 
 You can pass either multiple loot table or mod ids.
@@ -74,7 +74,7 @@ onEvent("lootjs", (event) => {
     event.removeGlobalModifier("@examplemod"); // by mod id. Use `@` as prefix
 });
 ```
-## `disableLootModification(String... values)`
+## `disableLootModification(...values)`
 Disables the [loot modification](https://github.com/AlmostReliable/lootjs-forge#-disable-loot-tables-for-loot-modifications) for given `values`.
 
 `values` can be resource locations for the loot table or a regex.
