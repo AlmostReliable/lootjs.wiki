@@ -8,26 +8,48 @@ onEvent("lootjs", (event) => {
 ```
 
 # Functions
-## `addModifierForLootTable(...values)`
+## `addBlockLootModifier(...blocks)`
+Add a new loot modifier for blocks. 
+
+The function returns a `builder` object where you can add [`conditions`][conditions] and [`actions`][actions]
+```js
+onEvent("lootjs", (event) => {
+    event
+        .addBlockLootModifier("minecraft:gravel")
+        .randomChance(0.3)
+        .thenAdd("minecraft:gunpowder");
+});
+```
+## `addEntityLootModifier(...entities)`
+Add a new loot modifier for entities. 
+
+The function returns a `builder` object where you can add [`conditions`][conditions] and [`actions`][actions]
+```js
+onEvent("lootjs", (event) => {
+    event
+        .addEntityLootModifier("minecraft:creeper")
+        .thenAdd("minecraft:gunpowder");
+});
+```
+## `addLootTableModifier(...values)`
 Add a new loot modifier for loot tables. You can use multiple loot table ids or using a regex for `values`. 
 
 The function returns a `builder` object where you can add [`conditions`][conditions] and [`actions`][actions]
 ```js
 onEvent("lootjs", (event) => {
     event
-        .addModifierForLootTable("minecraft:entities/creeper")
+        .addLootTableModifier("minecraft:entities/creeper")
         .randomChance(0.3)
         .thenAdd("minecraft:gunpowder");
 
     // or regex
     event
-        .addModifierForLootTable(".*creeper.*")
+        .addLootTableModifier(".*creeper.*")
         .randomChance(0.3)
         .thenAdd("minecraft:gunpowder");
 });
 ```
-
-## `addModifierForType(...types)`
+## `addLootTypeModifier(...types)`
 Add a new loot modifier for a loot type. You can also use multiple `LootType`'s for `types`. Valid loot types are:
 ```
 LootType.UNKNOWN
@@ -42,7 +64,7 @@ The function returns a `builder` object where you can add [`conditions`][conditi
 ```js
 onEvent("lootjs", (event) => {
     event
-        .addModifierForLootTable(LootType.ENTITY) // or multiple LootType.BLOCK, LootType.ENTITY ...
+        .addLootTableModifier(LootType.ENTITY) // or multiple LootType.BLOCK, LootType.ENTITY ...
         .randomChance(0.3)
         .thenAdd("minecraft:gravel");
 });

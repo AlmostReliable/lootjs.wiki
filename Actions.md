@@ -7,7 +7,7 @@ Add one or multiple `items` to the current loot pool.
 ```js
 onEvent("lootjs", (event) => {
     event
-        .addModifierForLootTable("minecraft:blocks/gravel")
+        .addBlockLootModifier("minecraft:gravel")
         .thenAdd("minecraft:flint");
 });
 ```
@@ -17,7 +17,7 @@ Removes all `items` from the current loot pool which matches the given `ingredie
 ```js
 onEvent("lootjs", (event) => {
     event
-        .addModifierForLootTable("minecraft:blocks/gravel")
+        .addBlockLootModifier("minecraft:gravel")
         .thenRemove("minecraft:flint");
 });
 ```
@@ -28,7 +28,7 @@ Example, for gravel we want to replace flint with diamonds:
 ```js
 onEvent("lootjs", (event) => {
     event
-        .addModifierForLootTable("minecraft:blocks/gravel")
+        .addBlockLootModifier("minecraft:gravel")
         .thenReplace("minecraft:flint", "minecraft:diamond");
 });
 ```
@@ -39,7 +39,7 @@ Example, where we will double all loot when it's raining:
 ```js
 onEvent("lootjs", (event) => {
     event
-        .addModifierForType(LootType.ENTITY) 
+        .addLootTypeModifier(LootType.ENTITY) 
         .weatherCheck({
             raining: true,
         })
@@ -54,7 +54,7 @@ Triggers an explosion on the position where the loot will be dropped. The `items
 ```js
 onEvent("lootjs", (event) => {
     event
-        .addModifierForLootTable("minecraft:blocks/gravel")
+        .addBlockLootModifier("minecraft:gravel")
         .thenExplode(1, false, false);
 });
 ```
@@ -63,7 +63,7 @@ Triggers a lightning strike on the position where the loot will be dropped. The 
 ```js
 onEvent("lootjs", (event) => {
     event
-        .addModifierForLootTable("minecraft:blocks/gravel")
+        .addBlockLootModifier("minecraft:gravel")
         .thenLightningStrike(false);
 });
 ```
@@ -72,7 +72,7 @@ With `thenApply` you apply a custom callback onto the current loot pool. `LootJS
 ```js
 onEvent("lootjs", (event) => {
     event
-        .addModifierForLootTable("minecraft:blocks/gravel")
+        .addBlockLootModifier("minecraft:gravel")
         .thenApply((context) => {
             // do whatever you like
             // example: context.level to access the level
