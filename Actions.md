@@ -1,7 +1,7 @@
 # Intro
 **Actions** are used to change the current loot pool outcome or to trigger effects. You can simply chain multiple **actions** together. For every `Loot Modification` you need at least one **action**.
 
-# Functions
+# Actions
 ## `thenAdd(...items)`
 Add one or multiple `items` to the current loot pool. 
 ```js
