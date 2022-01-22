@@ -38,17 +38,7 @@ onEvent("lootjs", (event) => {
 ```
 
 ## `matchEquip(slot, ingredient)`
-Matching the players' equipment `slot` by the given `ingredient`. 
-
-Possible slots:
-```
-EquipmentSlot.MAINHAND
-EquipmentSlot.OFFHAND
-EquipmentSlot.FEET
-EquipmentSlot.LEGS
-EquipmentSlot.CHEST
-EquipmentSlot.HEAD
-```
+Matching the players' [equipment `slot`](https://github.com/AlmostReliable/lootjs-forge/wiki/Types#equipment-slots) by the given `ingredient`. 
 ```js
 onEvent("lootjs", (event) => {
     event
