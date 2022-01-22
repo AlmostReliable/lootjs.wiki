@@ -1,6 +1,6 @@
 # Intro
-LootJS provides a KubeJS event `lootjs` to create your loot modification or for other stuff. The event is server sided and can be reloaded through `/reload`. To learn more about KubeJS events please refer to their [wiki](https://kubejs.com/).
-
+LootJS provides the `lootjs` KubeJS event to create your loot modifications or for other stuff. The event is server-sided and can be reloaded by invoking `/reload`.<br>
+To learn more about KubeJS events, please refer to their [wiki](https://kubejs.com/).
 ```js
 onEvent("lootjs", (event) => {
     // your code
@@ -9,9 +9,8 @@ onEvent("lootjs", (event) => {
 
 # Functions
 ## `addBlockLootModifier(...blocks)`
-Add a new loot modifier for blocks. 
-
-The function returns a `builder` object where you can add [`conditions`][conditions] and [`actions`][actions]
+Adds a new loot modifier for blocks.<br>
+The function returns a `builder` object so you can add [`conditions`][conditions] and [`actions`][actions].
 ```js
 onEvent("lootjs", (event) => {
     event
@@ -20,10 +19,10 @@ onEvent("lootjs", (event) => {
         .thenAdd("minecraft:gunpowder");
 });
 ```
-## `addEntityLootModifier(...entities)`
-Add a new loot modifier for entities. 
 
-The function returns a `builder` object where you can add [`conditions`][conditions] and [`actions`][actions]
+## `addEntityLootModifier(...entities)`
+Adds a new loot modifier for entities.<br>
+The function returns a `builder` object so you can add [`conditions`][conditions] and [`actions`][actions].
 ```js
 onEvent("lootjs", (event) => {
     event
@@ -31,26 +30,30 @@ onEvent("lootjs", (event) => {
         .thenAdd("minecraft:gunpowder");
 });
 ```
-## `addLootTableModifier(...values)`
-Add a new loot modifier for loot tables. You can use multiple loot table ids or using a regex for `values`. 
 
-The function returns a `builder` object where you can add [`conditions`][conditions] and [`actions`][actions]
+## `addLootTableModifier(...values)`
+Adds a new loot modifier for loot tables. You can use multiple loot table ids or use a regular expression for `values`.<br>
+The function returns a `builder` object so you can add [`conditions`][conditions] and [`actions`][actions].
 ```js
 onEvent("lootjs", (event) => {
+    // by id
     event
         .addLootTableModifier("minecraft:entities/creeper")
         .randomChance(0.3)
         .thenAdd("minecraft:gunpowder");
 
-    // or regex
+    // by regular expression
     event
         .addLootTableModifier(".*creeper.*")
         .randomChance(0.3)
         .thenAdd("minecraft:gunpowder");
 });
 ```
+
 ## `addLootTypeModifier(...types)`
-Add a new loot modifier for a loot type. You can also use multiple `LootType`'s for `types`. Valid loot types are:
+Adds a new loot modifier for a loot type. You can also use multiple `LootType`'s for `types`.
+
+Valid loot types are:
 ```
 LootType.UNKNOWN
 LootType.BLOCK
@@ -60,7 +63,7 @@ LootType.FISHING
 LootType.GIFT
 ```
 
-The function returns a `builder` object where you can add [`conditions`][conditions] and [`actions`][actions]
+The function returns a `builder` object so you can add [`conditions`][conditions] and [`actions`][actions].
 ```js
 onEvent("lootjs", (event) => {
     event
@@ -69,13 +72,15 @@ onEvent("lootjs", (event) => {
         .thenAdd("minecraft:gravel");
 });
 ```
+
 ## `enableLogging()`
-Enables the [log output](https://github.com/AlmostReliable/lootjs-forge#-enable-logging-for-loot-modifications)
+Enables the [log output](https://github.com/AlmostReliable/lootjs-forge#-enable-logging-for-loot-modifications).
 ```js
 onEvent("lootjs", (event) => {
     event.enableLogging();
 });
 ```
+
 ## `getGlobalModifiers()`
 Returns a list of all registered global loot modifiers from other mods.
 ```js
@@ -86,20 +91,20 @@ onEvent("lootjs", (event) => {
     });
 });
 ```
-## `removeGlobalModifier(...values)`
-Remove one or multiple global loot modifiers from other mods. Can be used to prevent mods from adding their own loot through global loot. This will not work if the mod adds their items directly into the loot tables.
 
-You can pass either multiple loot table or mod ids.
+## `removeGlobalModifier(...values)`
+Remove one or multiple global loot modifiers from other mods. Can be used to prevent mods from adding their own loot through global loot. This will not work if the mod adds their items directly into the loot tables.<br>
+You can pass multiple loot tables or mod ids.
 ```js
 onEvent("lootjs", (event) => {
     event.removeGlobalModifier("examplemod:example_loot_change"); // by location
     event.removeGlobalModifier("@examplemod"); // by mod id. Use `@` as prefix
 });
 ```
-## `disableLootModification(...values)`
-Disables the [loot modification](https://github.com/AlmostReliable/lootjs-forge#-disable-loot-tables-for-loot-modifications) for given `values`.
 
-`values` can be resource locations for the loot table or a regex.
+## `disableLootModification(...values)`
+Disables the [loot modification](https://github.com/AlmostReliable/lootjs-forge#-disable-loot-tables-for-loot-modifications) for given `values`.<br>
+`values` can be resource locations for the loot table or a regular expression.
 ```js
 onEvent("lootjs", (event) => {
     onEvent("lootjs", (event) => {
