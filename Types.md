@@ -17,31 +17,6 @@ LootType.CHEST
 LootType.FISHING
 LootType.GIFT
 ```
-### Damage Types
-```
-"inFire"
-"lightningBolt"
-"onFire"
-"lava"
-"hotFloor"
-"inWall"
-"cramming"
-"drown"
-"starve"
-"cactus"
-"fall"
-"flyIntoWall"
-"outOfWorld"
-"generic"
-"magic"
-"wither"
-"anvil"
-"fallingBlock"
-"dragonBreath"
-"dryout"
-"sweetBerryBush"
-// there might be more types added by other mods
-```
 
 # IntervalJS
 Represents an interval between two numbers. Can be accessed by using `Interval` in ur code.<br>
@@ -187,7 +162,7 @@ Returns `true` if the [`slot`](https://github.com/AlmostReliable/lootjs-forge/wi
 
 # DamageSourcePredicateBuilderJS
 ### `anyType(...types)`
-Returns `true` if at least one [`type`](https://github.com/AlmostReliable/lootjs-forge/wiki/Types/_edit#damage-types) matches.
+Returns `true` if at least one `type` matches. Possible types are: `"inFire"`, `"lightningBolt"`, `"onFire"`, `"lava"`, `"hotFloor"`, `"inWall"`, `"cramming"`, `"drown"`, `"starve"`, `"cactus"`, `"fall"`, `"flyIntoWall"`, `"outOfWorld"`, `"generic"`, `"magic"`, `"wither"`, `"anvil"`, `"fallingBlock"`, `"dragonBreath"`, `"dryout"`, `"sweetBerryBush"` and there might be more types added by other mods.
 
 ### `isProjectile(flag)`
 
