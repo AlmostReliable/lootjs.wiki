@@ -51,18 +51,7 @@ onEvent("lootjs", (event) => {
 ```
 
 ## `addLootTypeModifier(...types)`
-Adds a new loot modifier for a loot type. You can also use multiple `LootType`'s for `types`.
-
-Valid loot types are:
-```
-LootType.UNKNOWN
-LootType.BLOCK
-LootType.ENTITY
-LootType.CHEST
-LootType.FISHING
-LootType.GIFT
-```
-
+Adds a new loot modifier for a [loot type](https://github.com/AlmostReliable/lootjs-forge/wiki/Types#loot-types). You can also use multiple `LootType`'s for `types`.<br>
 The function returns a `builder` object so you can add [`conditions`][conditions] and [`actions`][actions].
 ```js
 onEvent("lootjs", (event) => {
