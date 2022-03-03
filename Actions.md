@@ -12,6 +12,46 @@ onEvent("lootjs", (event) => {
 });
 ```
 
+## `thenAddWeighted(interval, [...items])` or `thenAddWeighted([...items])`
+Adds one or multiple `items` with weights to the current loot pool. If an `interval` is given, it will roll multiple items based on it. 
+
+Example:</br>
+`[3, 10]` is the interval with 3 min and 10 max rolls. LootJS will randomly select a value between min and max.
+```js
+onEvent("lootjs", (event) => {
+    event
+        .addEntityLootModifier("minecraft:creeper")
+        .thenAddWeighted([3, 10], [
+            Item.of("minecraft:gunpowder").withChance(50),
+            Item.of("minecraft:nether_star").withChance(5)
+        ]);
+});
+```
+
+You can also use a `number` only which is then treated as `[n, n]`.
+```js
+onEvent("lootjs", (event) => {
+    event
+        .addEntityLootModifier("minecraft:creeper")
+        .thenAddWeighted(5, [
+            Item.of("minecraft:gunpowder").withChance(50),
+            Item.of("minecraft:nether_star").withChance(5)
+        ]);
+});
+```
+
+If you don't provide an interval, it's equal to `[1, 1]`.
+```js
+onEvent("lootjs", (event) => {
+    event
+        .addEntityLootModifier("minecraft:creeper")
+        .thenAddWeighted([
+            Item.of("minecraft:gunpowder").withChance(50),
+            Item.of("minecraft:nether_star").withChance(5)
+        ]);
+});
+```
+
 ## `thenRemove(ingredient)`
 Removes all `items` from the current loot pool which matches the given `ingredient`.
 ```js

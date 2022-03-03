@@ -40,6 +40,11 @@ if(interval.matches(3)) {
 }
 ```
 
+## Side note
+Functions of LootJS that use `Interval` support simplified statements:
+- `Interval.between(min, max)` is equal to `[min, max]`
+- `Interval.min(min)` is equal to `[min]` or just a simple integer `min`
+
 # LootContextJS
 Holds information for the current loot drop. Is mostly used for [.thenApply()].
 
