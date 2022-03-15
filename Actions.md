@@ -108,6 +108,25 @@ onEvent("lootjs", (event) => {
 });
 ```
 
+## `thenRollPool(interval, callback)` or `thenRollPool(callback)`
+Roll a dynamic created pool. The callback provides a pool you can work with. If an `interval` is given, it will roll the pool multiple times.
+
+Example:</br>
+`[1, 3]` is the interval with 3 min and 10 max rolls. LootJS will randomly select a value between min and max.
+```js
+onEvent("lootjs", (event) => {
+    event
+        .addEntityLootModifier("minecraft:creeper")
+        .thenRollPool([1, 3], () => {
+            pool.randomChance(0.30)
+                .or((or) => {
+                    or.anyBiome("minecraft:jungle");
+                    or.lightLevel(0, 7);
+                })
+                .thenAdd("minecraft:diamond");
+        });
+});
+```
 ## `thenApply(callback)`
 With `thenApply`, you apply a custom callback onto the current loot pool. `LootJS` will provide you the [`LootContextJS`][LootContextJS]. 
 ```js
