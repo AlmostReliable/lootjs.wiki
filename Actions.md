@@ -117,7 +117,7 @@ Example:</br>
 onEvent("lootjs", (event) => {
     event
         .addEntityLootModifier("minecraft:creeper")
-        .thenRollPool([1, 3], () => {
+        .thenRollPool([1, 3], (pool) => {
             pool.randomChance(0.30)
                 .or((or) => {
                     or.anyBiome("minecraft:jungle");
