@@ -13,6 +13,7 @@ onEvent("lootjs", (event) => {
 ```
 
 ## `thenAddWeighted(interval, [...items])` or `thenAddWeighted([...items])`
+<span style="color:#FF0000">Only for Minecraft 1.18+</span></br>
 Adds one or multiple `items` with weights to the current loot pool. If an `interval` is given, it will roll multiple items based on it. 
 
 Example:</br>
@@ -108,7 +109,8 @@ onEvent("lootjs", (event) => {
 });
 ```
 
-## `thenRollPool(interval, callback)` or `thenRollPool(callback)`
+## `thenRollPool(interval, callback)` or `thenRollPool(callback)` 
+<span style="color:#FF0000">Only for Minecraft 1.18+</span></br>
 Roll a dynamic created pool. The callback provides a pool you can work with. If an `interval` is given, it will roll the pool multiple times.
 
 Example:</br>
